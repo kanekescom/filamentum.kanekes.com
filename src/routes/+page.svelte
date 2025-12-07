@@ -131,10 +131,6 @@
 
 		<div class="install-methods">
 			<div class="install-method">
-				<h3 class="install-method__title">
-					<span class="install-method__badge">Recommended</span>
-					Via Laravel Installer
-				</h3>
 				<div class="code-block">
 					<div class="code-block__header">
 						<div class="code-block__dots">
@@ -151,51 +147,9 @@
 						<code><span class="comment"># Create new project with Filamentum</span>laravel new my-app --using=kanekescom/filamentum</code>
 					</div>
 				</div>
-			</div>
-
-			<div class="install-method">
-				<h3 class="install-method__title">Via Composer</h3>
-				<div class="code-block">
-					<div class="code-block__header">
-						<div class="code-block__dots">
-							<span class="code-block__dot code-block__dot--red"></span>
-							<span class="code-block__dot code-block__dot--yellow"></span>
-							<span class="code-block__dot code-block__dot--green"></span>
-						</div>
-						<button class="code-block__copy" onclick={(e) => copyToClipboard('composer create-project kanekescom/filamentum my-app', e)}>
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-							<span>Copy</span>
-						</button>
-					</div>
-					<div class="code-block__content">
-						<code><span class="comment"># Using Composer create-project</span>composer create-project kanekescom/filamentum my-app</code>
-					</div>
-				</div>
-			</div>
-
-			<div class="install-method">
-				<h3 class="install-method__title">Clone from GitHub</h3>
-				<div class="code-block">
-					<div class="code-block__header">
-						<div class="code-block__dots">
-							<span class="code-block__dot code-block__dot--red"></span>
-							<span class="code-block__dot code-block__dot--yellow"></span>
-							<span class="code-block__dot code-block__dot--green"></span>
-						</div>
-						<button class="code-block__copy" onclick={(e) => copyToClipboard('git clone https://github.com/kanekescom/filamentum.git my-app\ncd my-app\ncomposer install\ncp .env.example .env\nphp artisan key:generate\nphp artisan migrate', e)}>
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-							<span>Copy</span>
-						</button>
-					</div>
-					<div class="code-block__content">
-						<code><span class="comment"># Clone and setup</span>git clone https://github.com/kanekescom/filamentum.git my-app
-cd my-app
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate</code>
-					</div>
-				</div>
+				<p class="install-method__note">
+					For other installation methods, see <a href="/docs/installation">Installation Guide</a>
+				</p>
 			</div>
 		</div>
 	</div>
@@ -411,6 +365,17 @@ FILAMENTUM_PROFILE=true</code>
 		padding: 0.25rem 0.75rem;
 		border-radius: var(--radius-full);
 		font-weight: 500;
+	}
+
+	.install-method__note {
+		margin-top: 1rem;
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
+	}
+
+	.install-method__note a {
+		color: var(--color-primary);
+		text-decoration: underline;
 	}
 
 	/* Packages */
