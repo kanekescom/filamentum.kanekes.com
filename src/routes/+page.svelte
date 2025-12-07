@@ -123,6 +123,52 @@
 	</div>
 </section>
 
+<!-- Why Filamentum Section -->
+<section class="why" id="why">
+	<div class="section-decor">
+		<div class="gradient-orb gradient-orb--why"></div>
+	</div>
+	<div class="container">
+		<h2 class="section-title text-center">Why Filamentum?</h2>
+		<p class="section-subtitle text-center">Skip the boring setup and focus on what matters</p>
+
+		<div class="why__grid">
+			<div class="why-card">
+				<div class="why-card__icon">⏱️</div>
+				<h3 class="why-card__title">Save Hours of Setup</h3>
+				<p class="why-card__desc">No more manually installing and configuring packages. Get a fully configured Laravel + Filament project in seconds with a single command.</p>
+			</div>
+
+			<div class="why-card">
+				<div class="why-card__icon">🔧</div>
+				<h3 class="why-card__title">Production Ready</h3>
+				<p class="why-card__desc">Pre-configured with best practices, authentication, role management, and essential tools. Ready for development and deployment from day one.</p>
+			</div>
+
+			<div class="why-card">
+				<div class="why-card__icon">🎯</div>
+				<h3 class="why-card__title">Opinionated but Flexible</h3>
+				<p class="why-card__desc">We've made the hard decisions for you, but everything is still fully customizable. Tweak, extend, or replace any component as needed.</p>
+			</div>
+		</div>
+
+		<div class="why__stats">
+			<div class="stat">
+				<div class="stat__number">8+</div>
+				<div class="stat__label">Pre-installed Packages</div>
+			</div>
+			<div class="stat">
+				<div class="stat__number">1</div>
+				<div class="stat__label">Command to Start</div>
+			</div>
+			<div class="stat">
+				<div class="stat__number">∞</div>
+				<div class="stat__label">Possibilities</div>
+			</div>
+		</div>
+	</div>
+</section>
+
 <!-- Installation Section -->
 <section class="installation" id="installation">
 	<div class="section-decor">
@@ -339,6 +385,97 @@
 	@media (max-width: 640px) {
 		.features__grid {
 			grid-template-columns: 1fr;
+		}
+	}
+
+	/* Why Filamentum */
+	.why {
+		background: var(--color-bg-secondary);
+		position: relative;
+	}
+
+	.gradient-orb--why {
+		width: 400px;
+		height: 400px;
+		background: linear-gradient(135deg, var(--color-primary), var(--color-accent-purple));
+		top: 50%;
+		right: -150px;
+		transform: translateY(-50%);
+	}
+
+	.why__grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2rem;
+		margin-bottom: 4rem;
+	}
+
+	.why-card {
+		text-align: center;
+		padding: 2rem;
+	}
+
+	.why-card__icon {
+		font-size: 3rem;
+		margin-bottom: 1rem;
+	}
+
+	.why-card__title {
+		font-size: 1.25rem;
+		font-weight: 600;
+		margin-bottom: 0.75rem;
+		color: var(--color-text);
+	}
+
+	.why-card__desc {
+		font-size: 0.9375rem;
+		color: var(--color-text-muted);
+		line-height: 1.6;
+	}
+
+	.why__stats {
+		display: flex;
+		justify-content: center;
+		gap: 4rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.stat {
+		text-align: center;
+	}
+
+	.stat__number {
+		font-size: 2.5rem;
+		font-weight: 700;
+		background: linear-gradient(135deg, var(--color-primary), var(--color-accent-purple));
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+	}
+
+	.stat__label {
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
+		margin-top: 0.25rem;
+	}
+
+	@media (max-width: 1024px) {
+		.why__grid {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+
+		.why__stats {
+			gap: 2rem;
+			flex-wrap: wrap;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.why__stats {
+			flex-direction: column;
+			gap: 1.5rem;
 		}
 	}
 
