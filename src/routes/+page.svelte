@@ -147,9 +147,6 @@
 						<code><span class="comment"># Create new project with Filamentum</span>laravel new my-app --using=kanekescom/filamentum</code>
 					</div>
 				</div>
-				<p class="install-method__note">
-					For other installation methods, see <a href="/docs/installation">Installation Guide</a>
-				</p>
 			</div>
 		</div>
 	</div>
