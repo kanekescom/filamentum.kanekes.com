@@ -263,6 +263,7 @@
 			</div>
 		</div>
 		<p class="donation__note">Every contribution helps! ☕</p>
+		<p class="donation__thanks">Your support helps us maintain the project, fix bugs, add new features, and keep Filamentum free for everyone.</p>
 	</div>
 </section>
 
@@ -898,6 +899,31 @@
 		color: var(--color-text-muted);
 	}
 
+	.donation__thanks {
+		margin-top: 0.75rem;
+		font-size: 0.8125rem;
+		color: var(--color-text-muted);
+		max-width: 400px;
+		margin-left: auto;
+		margin-right: auto;
+		opacity: 0.8;
+	}
+
+	.install-note {
+		margin-top: 2rem;
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
+	}
+
+	.install-note a {
+		color: var(--color-primary);
+		text-decoration: underline;
+	}
+
+	.install-note a:hover {
+		color: var(--color-primary-dark);
+	}
+
 	.btn-donation {
 		padding: 0.875rem 1.5rem;
 		font-size: 0.9375rem;
@@ -958,5 +984,15 @@
 		justify-content: center;
 		gap: 1rem;
 		flex-wrap: wrap;
+	}
+
+	.cta__features {
+		margin-top: 2rem;
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem 1.5rem;
 	}
 </style>
