@@ -289,7 +289,6 @@
 		padding: 6rem 0 4rem;
 		background: var(--color-bg);
 		position: relative;
-		overflow: hidden;
 	}
 
 	.gradient-orb--hero-1 {
@@ -374,7 +373,6 @@
 	.features {
 		background: var(--color-bg-secondary);
 		position: relative;
-		overflow: hidden;
 	}
 
 	.gradient-orb--features {
@@ -428,7 +426,6 @@
 	.why {
 		background: var(--color-bg);
 		position: relative;
-		overflow: hidden;
 	}
 
 	.gradient-orb--why {
@@ -617,17 +614,17 @@
 	/* Section Decorations */
 	.section-decor {
 		position: absolute;
-		inset: 0;
-		overflow: hidden;
+		inset: -150px;
 		pointer-events: none;
-		z-index: 0;
+		z-index: 1;
 	}
 
 	.gradient-orb {
 		position: absolute;
 		border-radius: 50%;
-		filter: blur(80px);
-		opacity: 0.4;
+		filter: blur(150px);
+		opacity: 0.3;
+		mix-blend-mode: screen;
 	}
 
 	.gradient-orb--1 {
@@ -675,7 +672,6 @@
 	.installation {
 		position: relative;
 		background: var(--color-bg-secondary);
-		overflow: hidden;
 	}
 
 	.install-steps {
@@ -736,7 +732,6 @@
 		background: var(--color-bg);
 		text-align: center;
 		position: relative;
-		overflow: hidden;
 	}
 
 	.donation__icon {
@@ -807,7 +802,6 @@
 		background: var(--color-bg-secondary);
 		text-align: center;
 		position: relative;
-		overflow: hidden;
 	}
 
 	.cta__icon {
