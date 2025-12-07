@@ -159,7 +159,7 @@
 <section class="packages" id="packages">
 	<div class="container">
 		<h2 class="section-title text-center">Pre-installed Packages</h2>
-		<p class="section-subtitle text-center">Ready to use, no additional setup required</p>
+		<p class="section-subtitle text-center">Ready to use, fully configurable for any developer</p>
 		<div class="packages__grid">
 			{#each packages as pkg}
 				<a href={pkg.url} target="_blank" rel="noopener" class="package-card card">
