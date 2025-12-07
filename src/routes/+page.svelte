@@ -125,6 +125,10 @@
 
 <!-- Installation Section -->
 <section class="installation" id="installation">
+	<div class="section-decor">
+		<div class="gradient-orb gradient-orb--1"></div>
+		<div class="gradient-orb gradient-orb--2"></div>
+	</div>
 	<div class="container">
 		<h2 class="section-title text-center">Quick Installation</h2>
 		<p class="section-subtitle text-center">Get started in seconds with Laravel's installer</p>
@@ -149,12 +153,34 @@
 				</div>
 			</div>
 		</div>
+
+		<!-- Steps indicator -->
+		<div class="install-steps">
+			<div class="install-step">
+				<div class="install-step__number">1</div>
+				<div class="install-step__text">Run the command</div>
+			</div>
+			<div class="install-step__arrow">→</div>
+			<div class="install-step">
+				<div class="install-step__number">2</div>
+				<div class="install-step__text">Configure database</div>
+			</div>
+			<div class="install-step__arrow">→</div>
+			<div class="install-step">
+				<div class="install-step__number">3</div>
+				<div class="install-step__text">Start building</div>
+			</div>
+		</div>
 	</div>
 </section>
 
 <!-- Donation Section -->
 <section class="donation" id="donate">
+	<div class="section-decor">
+		<div class="gradient-orb gradient-orb--3"></div>
+	</div>
 	<div class="container">
+		<div class="donation__icon">❤️</div>
 		<h2 class="section-title text-center">Support This Project</h2>
 		<p class="section-subtitle text-center">Help us keep Filamentum free and maintained</p>
 		<div class="donation__content">
@@ -173,18 +199,27 @@
 				</a>
 			</div>
 		</div>
+		<p class="donation__note">Every contribution helps! ☕</p>
 	</div>
 </section>
 
 <!-- CTA Section -->
 <section class="cta">
+	<div class="section-decor">
+		<div class="gradient-orb gradient-orb--4"></div>
+		<div class="gradient-orb gradient-orb--5"></div>
+	</div>
 	<div class="container">
 		<div class="cta__content">
+			<div class="cta__icon">🚀</div>
 			<h2 class="cta__title">Ready to Get Started?</h2>
 			<p class="cta__subtitle">Build your next Laravel application with Filamentum</p>
 			<div class="cta__actions">
 				<a href="/docs" class="btn btn-primary">
 					Start Building Now
+				</a>
+				<a href="https://github.com/kanekescom/filamentum" target="_blank" rel="noopener" class="btn btn-secondary">
+					View Documentation
 				</a>
 			</div>
 		</div>
@@ -405,10 +440,137 @@
 		margin: 0 auto;
 	}
 
+	/* Section Decorations */
+	.section-decor {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+		z-index: 0;
+	}
+
+	.gradient-orb {
+		position: absolute;
+		border-radius: 50%;
+		filter: blur(80px);
+		opacity: 0.4;
+	}
+
+	.gradient-orb--1 {
+		width: 300px;
+		height: 300px;
+		background: linear-gradient(135deg, var(--color-primary), var(--color-accent-purple));
+		top: -100px;
+		right: -50px;
+	}
+
+	.gradient-orb--2 {
+		width: 200px;
+		height: 200px;
+		background: linear-gradient(135deg, var(--color-accent-pink), var(--color-primary));
+		bottom: -50px;
+		left: 10%;
+	}
+
+	.gradient-orb--3 {
+		width: 250px;
+		height: 250px;
+		background: linear-gradient(135deg, #ec4899, #f97316);
+		top: 50%;
+		left: -100px;
+		transform: translateY(-50%);
+	}
+
+	.gradient-orb--4 {
+		width: 350px;
+		height: 350px;
+		background: linear-gradient(135deg, var(--color-primary), var(--color-accent-purple));
+		top: -150px;
+		left: 20%;
+	}
+
+	.gradient-orb--5 {
+		width: 200px;
+		height: 200px;
+		background: linear-gradient(135deg, var(--color-accent-pink), var(--color-primary));
+		bottom: -80px;
+		right: 15%;
+	}
+
+	/* Installation Section */
+	.installation {
+		position: relative;
+	}
+
+	.install-steps {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+		margin-top: 2.5rem;
+		flex-wrap: wrap;
+	}
+
+	.install-step {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.install-step__number {
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background: linear-gradient(135deg, var(--color-primary), var(--color-accent-purple));
+		color: white;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-weight: 600;
+		font-size: 1rem;
+	}
+
+	.install-step__text {
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
+		text-align: center;
+	}
+
+	.install-step__arrow {
+		color: var(--color-text-muted);
+		font-size: 1.25rem;
+		margin-bottom: 1.5rem;
+	}
+
+	@media (max-width: 640px) {
+		.install-steps {
+			flex-direction: column;
+			gap: 0.75rem;
+		}
+
+		.install-step__arrow {
+			transform: rotate(90deg);
+			margin-bottom: 0;
+		}
+	}
+
 	/* Donation */
 	.donation {
 		background: var(--color-bg-secondary);
 		text-align: center;
+		position: relative;
+	}
+
+	.donation__icon {
+		font-size: 3rem;
+		margin-bottom: 1rem;
+		animation: pulse 2s ease-in-out infinite;
+	}
+
+	@keyframes pulse {
+		0%, 100% { transform: scale(1); }
+		50% { transform: scale(1.1); }
 	}
 
 	.donation__content {
@@ -422,6 +584,12 @@
 		justify-content: center;
 		gap: 1rem;
 		flex-wrap: wrap;
+	}
+
+	.donation__note {
+		margin-top: 1.5rem;
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
 	}
 
 	.btn-donation {
@@ -461,6 +629,12 @@
 	.cta {
 		background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
 		text-align: center;
+		position: relative;
+	}
+
+	.cta__icon {
+		font-size: 3.5rem;
+		margin-bottom: 1rem;
 	}
 
 	.cta__title {
