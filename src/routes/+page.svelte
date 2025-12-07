@@ -183,11 +183,8 @@
 			<h2 class="cta__title">Ready to Get Started?</h2>
 			<p class="cta__subtitle">Build your next Laravel application with Filamentum</p>
 			<div class="cta__actions">
-				<a href="https://github.com/kanekescom/filamentum" target="_blank" rel="noopener" class="btn btn-primary">
+				<a href="/docs" class="btn btn-primary">
 					Start Building Now
-				</a>
-				<a href="/docs" class="btn btn-secondary">
-					Read Documentation
 				</a>
 			</div>
 		</div>
