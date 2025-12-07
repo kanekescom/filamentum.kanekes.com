@@ -1,14 +1,13 @@
 <script lang="ts">
 	import '../app.css';
-	import { theme, toggleTheme, setTheme } from '$lib/stores/theme';
-	import { onMount } from 'svelte';
+	import { theme, toggleTheme } from '$lib/stores/theme';
 
 	interface Props {
 		children: import('svelte').Snippet;
 	}
 
 	let { children }: Props = $props();
-	let currentTheme = $state('system');
+	let currentTheme = $state('light');
 
 	// Subscribe to theme changes
 	$effect(() => {
@@ -20,27 +19,7 @@
 
 	// Get icon based on current theme
 	function getThemeIcon(themeValue: string) {
-		switch (themeValue) {
-			case 'light':
-				return '☀️';
-			case 'dark':
-				return '🌙';
-			case 'system':
-			default:
-				return '💻';
-		}
-	}
-
-	function getThemeLabel(themeValue: string) {
-		switch (themeValue) {
-			case 'light':
-				return 'Light Mode';
-			case 'dark':
-				return 'Dark Mode';
-			case 'system':
-			default:
-				return 'System';
-		}
+		return themeValue === 'dark' ? '🌙' : '☀️';
 	}
 </script>
 
@@ -64,11 +43,10 @@
 				<button
 					class="theme-toggle"
 					onclick={toggleTheme}
-					title={`Current: ${getThemeLabel(currentTheme)}. Click to toggle.`}
+					title={`Switch to ${currentTheme === 'dark' ? 'Light' : 'Dark'} Mode`}
 					aria-label="Toggle theme"
 				>
 					<span class="theme-toggle__icon">{getThemeIcon(currentTheme)}</span>
-					<span class="theme-toggle__label">{getThemeLabel(currentTheme)}</span>
 				</button>
 				<a href="https://github.com/kanekescom/filamentum" target="_blank" rel="noopener" class="nav-link">
 					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
@@ -182,12 +160,11 @@
 		gap: 0.5rem;
 	}
 
-	/* Theme Toggle */
 	.theme-toggle {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.375rem;
-		padding: 0.5rem 1rem;
+		justify-content: center;
+		padding: 0.5rem 0.75rem;
 		font-size: 0.875rem;
 		font-weight: 500;
 		color: var(--color-text-muted);
@@ -205,12 +182,8 @@
 	}
 
 	.theme-toggle__icon {
-		font-size: 1rem;
+		font-size: 1.125rem;
 		line-height: 1;
-	}
-
-	.theme-toggle__label {
-		font-size: 0.8rem;
 	}
 
 	.nav-link {
@@ -264,17 +237,57 @@
 
 	/* Mobile */
 	@media (max-width: 768px) {
+		.header__container {
+			padding: 0 1rem;
+		}
+
+		.header__title {
+			font-size: 1.1rem;
+		}
+
 		.header__nav {
-			gap: 0.25rem;
+			gap: 0.375rem;
+		}
+
+		.theme-toggle {
+			padding: 0.5rem;
+			min-width: auto;
+		}
+
+		.theme-toggle__icon {
+			font-size: 1.125rem;
 		}
 
 		.nav-link {
-			padding: 0.5rem 0.75rem;
-			font-size: 0.8rem;
+			padding: 0.5rem;
+			font-size: 0;
 		}
 
 		.nav-link svg {
-			display: none;
+			display: block;
+			width: 18px;
+			height: 18px;
+		}
+
+		.btn-primary {
+			padding: 0.5rem 0.875rem;
+			font-size: 0.75rem;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.header__icon {
+			width: 32px;
+			height: 32px;
+		}
+
+		.header__icon svg {
+			width: 18px;
+			height: 18px;
+		}
+
+		.header__title {
+			font-size: 1rem;
 		}
 	}
 </style>

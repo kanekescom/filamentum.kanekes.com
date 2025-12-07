@@ -1,17 +1,19 @@
 import { writable } from 'svelte/store';
 import { browser } from '$app/environment';
 
-type Theme = 'light' | 'dark' | 'system';
+type Theme = 'light' | 'dark';
 
-// Get initial theme from localStorage or default to 'system'
+// Get initial theme from localStorage or device preference
 function getInitialTheme(): Theme {
     if (browser) {
         const stored = localStorage.getItem('theme') as Theme | null;
-        if (stored && ['light', 'dark', 'system'].includes(stored)) {
+        if (stored && ['light', 'dark'].includes(stored)) {
             return stored;
         }
+        // Default to device preference
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
-    return 'system';
+    return 'light';
 }
 
 // Create the theme store
@@ -22,13 +24,7 @@ function applyTheme(themeValue: Theme) {
     if (!browser) return;
 
     const root = document.documentElement;
-
-    if (themeValue === 'system') {
-        // Remove manual theme class and let media query handle it
-        root.removeAttribute('data-theme');
-    } else {
-        root.setAttribute('data-theme', themeValue);
-    }
+    root.setAttribute('data-theme', themeValue);
 
     // Persist to localStorage
     localStorage.setItem('theme', themeValue);
@@ -39,19 +35,9 @@ if (browser) {
     theme.subscribe(applyTheme);
 }
 
-// Toggle between themes: light -> dark -> system -> light
+// Toggle between light and dark
 export function toggleTheme() {
-    theme.update(current => {
-        switch (current) {
-            case 'light':
-                return 'dark';
-            case 'dark':
-                return 'system';
-            case 'system':
-            default:
-                return 'light';
-        }
-    });
+    theme.update(current => current === 'light' ? 'dark' : 'light');
 }
 
 // Set specific theme
