@@ -232,6 +232,7 @@ php artisan key:generate
 	}
 
 	.note {
+		margin-top: 1rem;
 		background: rgba(99, 102, 241, 0.1);
 		border-left: 3px solid var(--color-primary);
 		padding: 1rem;
