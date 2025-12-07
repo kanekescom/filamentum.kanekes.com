@@ -1,3 +1,22 @@
+<script lang="ts">
+	// Copy to clipboard function
+	async function copyToClipboard(text: string, event: MouseEvent) {
+		const button = event.currentTarget as HTMLButtonElement;
+		try {
+			await navigator.clipboard.writeText(text);
+			button.classList.add('copied');
+			const span = button.querySelector('span');
+			if (span) span.textContent = 'Copied!';
+			setTimeout(() => {
+				button.classList.remove('copied');
+				if (span) span.textContent = 'Copy';
+			}, 2000);
+		} catch (err) {
+			console.error('Failed to copy:', err);
+		}
+	}
+</script>
+
 <svelte:head>
 	<title>Configuration - Filamentum Documentation</title>
 </svelte:head>
@@ -29,7 +48,20 @@
 				You can change the URL path for the Filament admin panel:
 			</p>
 			<div class="code-block">
-				<code>FILAMENTUM_PATH=app</code>
+				<div class="code-block__header">
+					<div class="code-block__dots">
+						<span class="code-block__dot code-block__dot--red"></span>
+						<span class="code-block__dot code-block__dot--yellow"></span>
+						<span class="code-block__dot code-block__dot--green"></span>
+					</div>
+					<button class="code-block__copy" onclick={(e) => copyToClipboard('FILAMENTUM_PATH=app', e)}>
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+						<span>Copy</span>
+					</button>
+				</div>
+				<div class="code-block__content">
+					<code>FILAMENTUM_PATH=app</code>
+				</div>
 			</div>
 			<p>
 				The default path is <code>app</code>, making the admin panel accessible at <code>/app</code>.
@@ -43,20 +75,28 @@
 				Filamentum allows you to enable or disable various authentication features:
 			</p>
 			<div class="code-block">
-				<code><span class="comment"># Registration</span>
-FILAMENTUM_REGISTRATION=true
+				<div class="code-block__header">
+					<div class="code-block__dots">
+						<span class="code-block__dot code-block__dot--red"></span>
+						<span class="code-block__dot code-block__dot--yellow"></span>
+						<span class="code-block__dot code-block__dot--green"></span>
+					</div>
+					<button class="code-block__copy" onclick={(e) => copyToClipboard('FILAMENTUM_REGISTRATION=true\nFILAMENTUM_PASSWORD_RESET=true\nFILAMENTUM_EMAIL_VERIFICATION=true\nFILAMENTUM_EMAIL_CHANGE_VERIFICATION=true\nFILAMENTUM_PROFILE=true', e)}>
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+						<span>Copy</span>
+					</button>
+				</div>
+				<div class="code-block__content">
+					<code><span class="comment"># Registration</span>FILAMENTUM_REGISTRATION=true
 
-<span class="comment"># Password reset functionality</span>
-FILAMENTUM_PASSWORD_RESET=true
+<span class="comment"># Password reset functionality</span>FILAMENTUM_PASSWORD_RESET=true
 
-<span class="comment"># Email verification</span>
-FILAMENTUM_EMAIL_VERIFICATION=true
+<span class="comment"># Email verification</span>FILAMENTUM_EMAIL_VERIFICATION=true
 
-<span class="comment"># Email change verification</span>
-FILAMENTUM_EMAIL_CHANGE_VERIFICATION=true
+<span class="comment"># Email change verification</span>FILAMENTUM_EMAIL_CHANGE_VERIFICATION=true
 
-<span class="comment"># User profile management</span>
-FILAMENTUM_PROFILE=true</code>
+<span class="comment"># User profile management</span>FILAMENTUM_PROFILE=true</code>
+				</div>
 			</div>
 
 			<div class="config-table">
@@ -105,7 +145,20 @@ FILAMENTUM_PROFILE=true</code>
 				Filamentum comes with Laravel Sail pre-installed for Docker-based development. To start:
 			</p>
 			<div class="code-block">
-				<code>./vendor/bin/sail up</code>
+				<div class="code-block__header">
+					<div class="code-block__dots">
+						<span class="code-block__dot code-block__dot--red"></span>
+						<span class="code-block__dot code-block__dot--yellow"></span>
+						<span class="code-block__dot code-block__dot--green"></span>
+					</div>
+					<button class="code-block__copy" onclick={(e) => copyToClipboard('./vendor/bin/sail up', e)}>
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+						<span>Copy</span>
+					</button>
+				</div>
+				<div class="code-block__content">
+					<code>./vendor/bin/sail up</code>
+				</div>
 			</div>
 			<p>
 				Access your application at <a href="http://localhost" target="_blank" rel="noopener">http://localhost</a>.
@@ -118,11 +171,22 @@ FILAMENTUM_PROFILE=true</code>
 				For high-performance serving, install and start Octane:
 			</p>
 			<div class="code-block">
-				<code><span class="comment"># Install Octane with FrankenPHP</span>
-php artisan octane:install
+				<div class="code-block__header">
+					<div class="code-block__dots">
+						<span class="code-block__dot code-block__dot--red"></span>
+						<span class="code-block__dot code-block__dot--yellow"></span>
+						<span class="code-block__dot code-block__dot--green"></span>
+					</div>
+					<button class="code-block__copy" onclick={(e) => copyToClipboard('php artisan octane:install\nphp artisan octane:start', e)}>
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+						<span>Copy</span>
+					</button>
+				</div>
+				<div class="code-block__content">
+					<code><span class="comment"># Install Octane with FrankenPHP</span>php artisan octane:install
 
-<span class="comment"># Start Octane server</span>
-php artisan octane:start</code>
+<span class="comment"># Start Octane server</span>php artisan octane:start</code>
+				</div>
 			</div>
 		</section>
 

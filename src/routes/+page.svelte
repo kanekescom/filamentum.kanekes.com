@@ -54,6 +54,23 @@
 		{ name: 'spatie/laravel-permission', version: 'v6', description: 'Roles and permissions', url: 'https://github.com/spatie/laravel-permission' },
 		{ name: 'barryvdh/laravel-debugbar', version: 'v3', description: 'Debug bar for Laravel', url: 'https://github.com/barryvdh/laravel-debugbar' }
 	];
+
+	// Copy to clipboard function
+	async function copyToClipboard(text: string, event: MouseEvent) {
+		const button = event.currentTarget as HTMLButtonElement;
+		try {
+			await navigator.clipboard.writeText(text);
+			button.classList.add('copied');
+			const span = button.querySelector('span');
+			if (span) span.textContent = 'Copied!';
+			setTimeout(() => {
+				button.classList.remove('copied');
+				if (span) span.textContent = 'Copy';
+			}, 2000);
+		} catch (err) {
+			console.error('Failed to copy:', err);
+		}
+	}
 </script>
 
 <!-- Hero Section -->
@@ -119,29 +136,65 @@
 					Via Laravel Installer
 				</h3>
 				<div class="code-block">
-					<code><span class="comment"># Create new project with Filamentum</span>
-laravel new my-app --using=kanekescom/filamentum</code>
+					<div class="code-block__header">
+						<div class="code-block__dots">
+							<span class="code-block__dot code-block__dot--red"></span>
+							<span class="code-block__dot code-block__dot--yellow"></span>
+							<span class="code-block__dot code-block__dot--green"></span>
+						</div>
+						<button class="code-block__copy" onclick={(e) => copyToClipboard('laravel new my-app --using=kanekescom/filamentum', e)}>
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+							<span>Copy</span>
+						</button>
+					</div>
+					<div class="code-block__content">
+						<code><span class="comment"># Create new project with Filamentum</span>laravel new my-app --using=kanekescom/filamentum</code>
+					</div>
 				</div>
 			</div>
 
 			<div class="install-method">
 				<h3 class="install-method__title">Via Composer</h3>
 				<div class="code-block">
-					<code><span class="comment"># Using Composer create-project</span>
-composer create-project kanekescom/filamentum my-app</code>
+					<div class="code-block__header">
+						<div class="code-block__dots">
+							<span class="code-block__dot code-block__dot--red"></span>
+							<span class="code-block__dot code-block__dot--yellow"></span>
+							<span class="code-block__dot code-block__dot--green"></span>
+						</div>
+						<button class="code-block__copy" onclick={(e) => copyToClipboard('composer create-project kanekescom/filamentum my-app', e)}>
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+							<span>Copy</span>
+						</button>
+					</div>
+					<div class="code-block__content">
+						<code><span class="comment"># Using Composer create-project</span>composer create-project kanekescom/filamentum my-app</code>
+					</div>
 				</div>
 			</div>
 
 			<div class="install-method">
 				<h3 class="install-method__title">Clone from GitHub</h3>
 				<div class="code-block">
-					<code><span class="comment"># Clone and setup</span>
-git clone https://github.com/kanekescom/filamentum.git my-app
+					<div class="code-block__header">
+						<div class="code-block__dots">
+							<span class="code-block__dot code-block__dot--red"></span>
+							<span class="code-block__dot code-block__dot--yellow"></span>
+							<span class="code-block__dot code-block__dot--green"></span>
+						</div>
+						<button class="code-block__copy" onclick={(e) => copyToClipboard('git clone https://github.com/kanekescom/filamentum.git my-app\ncd my-app\ncomposer install\ncp .env.example .env\nphp artisan key:generate\nphp artisan migrate', e)}>
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+							<span>Copy</span>
+						</button>
+					</div>
+					<div class="code-block__content">
+						<code><span class="comment"># Clone and setup</span>git clone https://github.com/kanekescom/filamentum.git my-app
 cd my-app
 composer install
 cp .env.example .env
 php artisan key:generate
 php artisan migrate</code>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -175,15 +228,26 @@ php artisan migrate</code>
 
 		<div class="config__content">
 			<div class="code-block">
-				<code><span class="comment"># Panel Path Configuration</span>
-FILAMENTUM_PATH=app
+				<div class="code-block__header">
+					<div class="code-block__dots">
+						<span class="code-block__dot code-block__dot--red"></span>
+						<span class="code-block__dot code-block__dot--yellow"></span>
+						<span class="code-block__dot code-block__dot--green"></span>
+					</div>
+					<button class="code-block__copy" onclick={(e) => copyToClipboard('FILAMENTUM_PATH=app\nFILAMENTUM_REGISTRATION=true\nFILAMENTUM_PASSWORD_RESET=true\nFILAMENTUM_EMAIL_VERIFICATION=true\nFILAMENTUM_EMAIL_CHANGE_VERIFICATION=true\nFILAMENTUM_PROFILE=true', e)}>
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+						<span>Copy</span>
+					</button>
+				</div>
+				<div class="code-block__content">
+					<code><span class="comment"># Panel Path Configuration</span>FILAMENTUM_PATH=app
 
-<span class="comment"># Feature Toggles</span>
-FILAMENTUM_REGISTRATION=true
+<span class="comment"># Feature Toggles</span>FILAMENTUM_REGISTRATION=true
 FILAMENTUM_PASSWORD_RESET=true
 FILAMENTUM_EMAIL_VERIFICATION=true
 FILAMENTUM_EMAIL_CHANGE_VERIFICATION=true
 FILAMENTUM_PROFILE=true</code>
+				</div>
 			</div>
 		</div>
 	</div>

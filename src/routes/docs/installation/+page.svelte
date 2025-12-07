@@ -1,3 +1,22 @@
+<script lang="ts">
+	// Copy to clipboard function
+	async function copyToClipboard(text: string, event: MouseEvent) {
+		const button = event.currentTarget as HTMLButtonElement;
+		try {
+			await navigator.clipboard.writeText(text);
+			button.classList.add('copied');
+			const span = button.querySelector('span');
+			if (span) span.textContent = 'Copied!';
+			setTimeout(() => {
+				button.classList.remove('copied');
+				if (span) span.textContent = 'Copy';
+			}, 2000);
+		} catch (err) {
+			console.error('Failed to copy:', err);
+		}
+	}
+</script>
+
 <svelte:head>
 	<title>Installation - Filamentum Documentation</title>
 </svelte:head>
@@ -22,7 +41,20 @@
 				The easiest way to get started with Filamentum is using the Laravel installer with the <code>--using</code> flag:
 			</p>
 			<div class="code-block">
-				<code>laravel new my-app --using=kanekescom/filamentum</code>
+				<div class="code-block__header">
+					<div class="code-block__dots">
+						<span class="code-block__dot code-block__dot--red"></span>
+						<span class="code-block__dot code-block__dot--yellow"></span>
+						<span class="code-block__dot code-block__dot--green"></span>
+					</div>
+					<button class="code-block__copy" onclick={(e) => copyToClipboard('laravel new my-app --using=kanekescom/filamentum', e)}>
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+						<span>Copy</span>
+					</button>
+				</div>
+				<div class="code-block__content">
+					<code>laravel new my-app --using=kanekescom/filamentum</code>
+				</div>
 			</div>
 			<p class="note">
 				<strong>Note:</strong> Make sure you have the latest version of Laravel Installer. For more information, see the
@@ -36,7 +68,20 @@
 				Alternatively, you can use Composer's <code>create-project</code> command:
 			</p>
 			<div class="code-block">
-				<code>composer create-project kanekescom/filamentum my-app</code>
+				<div class="code-block__header">
+					<div class="code-block__dots">
+						<span class="code-block__dot code-block__dot--red"></span>
+						<span class="code-block__dot code-block__dot--yellow"></span>
+						<span class="code-block__dot code-block__dot--green"></span>
+					</div>
+					<button class="code-block__copy" onclick={(e) => copyToClipboard('composer create-project kanekescom/filamentum my-app', e)}>
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+						<span>Copy</span>
+					</button>
+				</div>
+				<div class="code-block__content">
+					<code>composer create-project kanekescom/filamentum my-app</code>
+				</div>
 			</div>
 		</section>
 
@@ -46,21 +91,29 @@
 				For more control, you can clone the repository directly:
 			</p>
 			<div class="code-block">
-				<code><span class="comment"># Clone the repository</span>
-git clone https://github.com/kanekescom/filamentum.git my-app
+				<div class="code-block__header">
+					<div class="code-block__dots">
+						<span class="code-block__dot code-block__dot--red"></span>
+						<span class="code-block__dot code-block__dot--yellow"></span>
+						<span class="code-block__dot code-block__dot--green"></span>
+					</div>
+					<button class="code-block__copy" onclick={(e) => copyToClipboard('git clone https://github.com/kanekescom/filamentum.git my-app\ncd my-app\ncomposer install\ncp .env.example .env\nphp artisan key:generate\nphp artisan migrate', e)}>
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+						<span>Copy</span>
+					</button>
+				</div>
+				<div class="code-block__content">
+					<code><span class="comment"># Clone the repository</span>git clone https://github.com/kanekescom/filamentum.git my-app
 
-<span class="comment"># Navigate to the project</span>
-cd my-app
+<span class="comment"># Navigate to the project</span>cd my-app
 
-<span class="comment"># Install dependencies</span>
-composer install
+<span class="comment"># Install dependencies</span>composer install
 
-<span class="comment"># Setup environment</span>
-cp .env.example .env
+<span class="comment"># Setup environment</span>cp .env.example .env
 php artisan key:generate
 
-<span class="comment"># Run migrations</span>
-php artisan migrate</code>
+<span class="comment"># Run migrations</span>php artisan migrate</code>
+				</div>
 			</div>
 		</section>
 
@@ -73,13 +126,39 @@ php artisan migrate</code>
 			<h3>Database Seeding (Recommended)</h3>
 			<p>Run the database seeder to create predefined users with specific roles:</p>
 			<div class="code-block">
-				<code>php artisan db:seed</code>
+				<div class="code-block__header">
+					<div class="code-block__dots">
+						<span class="code-block__dot code-block__dot--red"></span>
+						<span class="code-block__dot code-block__dot--yellow"></span>
+						<span class="code-block__dot code-block__dot--green"></span>
+					</div>
+					<button class="code-block__copy" onclick={(e) => copyToClipboard('php artisan db:seed', e)}>
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+						<span>Copy</span>
+					</button>
+				</div>
+				<div class="code-block__content">
+					<code>php artisan db:seed</code>
+				</div>
 			</div>
 
 			<h3>Interactive Command (Alternative)</h3>
 			<p>Create users interactively using the Filament command:</p>
 			<div class="code-block">
-				<code>php artisan make:filament-user</code>
+				<div class="code-block__header">
+					<div class="code-block__dots">
+						<span class="code-block__dot code-block__dot--red"></span>
+						<span class="code-block__dot code-block__dot--yellow"></span>
+						<span class="code-block__dot code-block__dot--green"></span>
+					</div>
+					<button class="code-block__copy" onclick={(e) => copyToClipboard('php artisan make:filament-user', e)}>
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+						<span>Copy</span>
+					</button>
+				</div>
+				<div class="code-block__content">
+					<code>php artisan make:filament-user</code>
+				</div>
 			</div>
 		</section>
 
@@ -141,7 +220,7 @@ php artisan migrate</code>
 		line-height: 1.7;
 	}
 
-	.doc-section code {
+	.doc-section > p > code {
 		background: var(--color-bg-secondary);
 		padding: 0.125rem 0.375rem;
 		border-radius: var(--radius-sm);
