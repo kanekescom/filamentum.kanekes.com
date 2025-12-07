@@ -102,12 +102,12 @@
 				Laravel starter kit with <span class="highlight">Filament admin panel</span> and essential packages pre-installed
 			</p>
 			<div class="hero__actions">
-				<a href="#installation" class="btn btn-primary">
+				<a href="#features" class="btn btn-primary">
 					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
-						<circle cx="12" cy="12" r="10"></circle>
-						<polygon points="10 8 16 12 10 16 10 8"></polygon>
+						<circle cx="11" cy="11" r="8"></circle>
+						<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
 					</svg>
-					Get Started
+					Explore
 				</a>
 				<a href="https://github.com/kanekescom/filamentum" target="_blank" rel="noopener" class="btn btn-secondary">
 					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
