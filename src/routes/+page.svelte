@@ -174,38 +174,7 @@
 	</div>
 </section>
 
-<!-- Configuration Section -->
-<section class="config" id="config">
-	<div class="container">
-		<h2 class="section-title text-center">Easy Configuration</h2>
-		<p class="section-subtitle text-center">Customize Filamentum through environment variables</p>
 
-		<div class="config__content">
-			<div class="code-block">
-				<div class="code-block__header">
-					<div class="code-block__dots">
-						<span class="code-block__dot code-block__dot--red"></span>
-						<span class="code-block__dot code-block__dot--yellow"></span>
-						<span class="code-block__dot code-block__dot--green"></span>
-					</div>
-					<button class="code-block__copy" onclick={(e) => copyToClipboard('FILAMENTUM_PATH=app\nFILAMENTUM_REGISTRATION=true\nFILAMENTUM_PASSWORD_RESET=true\nFILAMENTUM_EMAIL_VERIFICATION=true\nFILAMENTUM_EMAIL_CHANGE_VERIFICATION=true\nFILAMENTUM_PROFILE=true', e)}>
-						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-						<span>Copy</span>
-					</button>
-				</div>
-				<div class="code-block__content">
-					<code><span class="comment"># Panel Path Configuration</span>FILAMENTUM_PATH=app
-
-<span class="comment"># Feature Toggles</span>FILAMENTUM_REGISTRATION=true
-FILAMENTUM_PASSWORD_RESET=true
-FILAMENTUM_EMAIL_VERIFICATION=true
-FILAMENTUM_EMAIL_CHANGE_VERIFICATION=true
-FILAMENTUM_PROFILE=true</code>
-				</div>
-			</div>
-		</div>
-	</div>
-</section>
 
 <!-- CTA Section -->
 <section class="cta">
