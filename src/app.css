@@ -311,13 +311,13 @@ p {
 .delay-400 { animation-delay: 0.4s; }
 .delay-500 { animation-delay: 0.5s; }
 
-/* Section Spacing */
-section {
+/* Section Spacing - Only for landing page sections */
+section:not(.doc-section) {
     padding: 8rem 0;
     scroll-margin-top: 5rem; /* Account for fixed navbar height */
 }
 
-section[id] {
+section[id]:not(.doc-section) {
     scroll-margin-top: 6rem; /* Extra margin for sections with anchor links */
 }
 

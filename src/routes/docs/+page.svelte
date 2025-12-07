@@ -69,7 +69,7 @@
 
 	.docs-header {
 		text-align: center;
-		margin-bottom: 3rem;
+		margin-bottom: 2rem;
 	}
 
 	.docs-header h1 {

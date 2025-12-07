@@ -194,19 +194,19 @@ php artisan key:generate
 	.intro {
 		font-size: 1.125rem;
 		color: var(--color-text-muted);
-		margin-bottom: 3rem;
+		margin-bottom: 2rem;
 		max-width: 700px;
 	}
 
 	.doc-section {
-		margin-bottom: 3rem;
+		margin-bottom: 1.5rem;
 		max-width: 700px;
 	}
 
 	.doc-section h2 {
 		font-size: 1.5rem;
-		margin-bottom: 1rem;
-		padding-top: 1rem;
+		margin-bottom: 0.75rem;
+		padding-top: 0.75rem;
 		border-top: 1px solid var(--color-border);
 	}
 
@@ -216,8 +216,12 @@ php artisan key:generate
 	}
 
 	.doc-section p {
-		margin-bottom: 1rem;
+		margin-bottom: 0.75rem;
 		line-height: 1.7;
+	}
+
+	.doc-section > *:last-child {
+		margin-bottom: 0;
 	}
 
 	.doc-section > p > code {
