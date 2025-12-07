@@ -962,6 +962,8 @@
 		background: var(--color-bg-secondary);
 		text-align: center;
 		position: relative;
+		/* Prevent section-decor from extending page height */
+		overflow: clip;
 	}
 
 	.cta__icon {
