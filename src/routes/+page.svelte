@@ -78,6 +78,16 @@
 	<div class="section-decor">
 		<div class="gradient-orb gradient-orb--hero-1"></div>
 		<div class="gradient-orb gradient-orb--hero-2"></div>
+		<!-- Animated floating orbs -->
+		<div class="floating-orb floating-orb--1"></div>
+		<div class="floating-orb floating-orb--2"></div>
+		<div class="floating-orb floating-orb--3"></div>
+		<div class="floating-orb floating-orb--4"></div>
+		<div class="floating-orb floating-orb--5"></div>
+		<!-- Shooting stars -->
+		<div class="shooting-star shooting-star--1"></div>
+		<div class="shooting-star shooting-star--2"></div>
+		<div class="shooting-star shooting-star--3"></div>
 	</div>
 	<div class="container">
 		<div class="hero__content animate-fade-in-up">
@@ -305,6 +315,130 @@
 		background: linear-gradient(135deg, var(--color-accent-pink), var(--color-primary));
 		bottom: -100px;
 		left: -50px;
+	}
+
+	/* Floating Orbs - Animated */
+	.floating-orb {
+		position: absolute;
+		border-radius: 50%;
+		filter: blur(2px);
+		pointer-events: none;
+	}
+
+	.floating-orb--1 {
+		width: 8px;
+		height: 8px;
+		background: rgba(139, 92, 246, 0.8);
+		top: 20%;
+		left: 15%;
+		animation: floatOrb1 12s ease-in-out infinite;
+	}
+
+	.floating-orb--2 {
+		width: 12px;
+		height: 12px;
+		background: rgba(236, 72, 153, 0.7);
+		top: 35%;
+		right: 20%;
+		animation: floatOrb2 15s ease-in-out infinite;
+	}
+
+	.floating-orb--3 {
+		width: 6px;
+		height: 6px;
+		background: rgba(99, 102, 241, 0.9);
+		bottom: 30%;
+		left: 25%;
+		animation: floatOrb3 10s ease-in-out infinite;
+	}
+
+	.floating-orb--4 {
+		width: 10px;
+		height: 10px;
+		background: rgba(168, 85, 247, 0.6);
+		top: 60%;
+		right: 30%;
+		animation: floatOrb4 18s ease-in-out infinite;
+	}
+
+	.floating-orb--5 {
+		width: 5px;
+		height: 5px;
+		background: rgba(192, 132, 252, 0.8);
+		top: 75%;
+		left: 60%;
+		animation: floatOrb5 8s ease-in-out infinite;
+	}
+
+	@keyframes floatOrb1 {
+		0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+		25% { transform: translate(30px, -20px) scale(1.2); opacity: 1; }
+		50% { transform: translate(-10px, -40px) scale(0.9); opacity: 0.6; }
+		75% { transform: translate(-20px, 10px) scale(1.1); opacity: 0.9; }
+	}
+
+	@keyframes floatOrb2 {
+		0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+		33% { transform: translate(-40px, 30px) scale(1.3); opacity: 1; }
+		66% { transform: translate(20px, -20px) scale(0.8); opacity: 0.5; }
+	}
+
+	@keyframes floatOrb3 {
+		0%, 100% { transform: translate(0, 0); opacity: 0.9; }
+		50% { transform: translate(25px, -35px); opacity: 0.5; }
+	}
+
+	@keyframes floatOrb4 {
+		0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+		25% { transform: translate(-15px, 40px) scale(1.2); opacity: 0.9; }
+		75% { transform: translate(35px, -15px) scale(0.9); opacity: 0.4; }
+	}
+
+	@keyframes floatOrb5 {
+		0%, 100% { transform: translate(0, 0); opacity: 0.8; }
+		50% { transform: translate(-20px, 20px); opacity: 1; }
+	}
+
+	/* Shooting Stars */
+	.shooting-star {
+		position: absolute;
+		width: 100px;
+		height: 2px;
+		background: linear-gradient(90deg, rgba(139, 92, 246, 0), rgba(139, 92, 246, 0.8), rgba(139, 92, 246, 0));
+		border-radius: 2px;
+		transform: rotate(-45deg);
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.shooting-star--1 {
+		top: 15%;
+		right: 10%;
+		animation: shootingStar 6s ease-in-out infinite;
+		animation-delay: 0s;
+	}
+
+	.shooting-star--2 {
+		top: 40%;
+		right: 25%;
+		width: 80px;
+		animation: shootingStar 8s ease-in-out infinite;
+		animation-delay: 2s;
+	}
+
+	.shooting-star--3 {
+		top: 25%;
+		left: 20%;
+		width: 60px;
+		transform: rotate(-30deg);
+		animation: shootingStar 7s ease-in-out infinite;
+		animation-delay: 4s;
+	}
+
+	@keyframes shootingStar {
+		0%, 90%, 100% { opacity: 0; transform: translateX(0) rotate(-45deg); }
+		5% { opacity: 1; }
+		15% { opacity: 0; transform: translateX(200px) rotate(-45deg); }
 	}
 
 	.hero__content {
