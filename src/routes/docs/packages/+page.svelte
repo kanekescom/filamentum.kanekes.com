@@ -82,6 +82,12 @@
 			url: 'https://github.com/barryvdh/laravel-ide-helper'
 		}
 	];
+
+	// Table of Contents items
+	const tocItems = [
+		{ id: 'pre-installed', title: 'Pre-installed Packages' },
+		{ id: 'recommended', title: 'Recommended Additional Packages' }
+	];
 </script>
 
 <svelte:head>
@@ -96,52 +102,68 @@
 			<span>Packages</span>
 		</nav>
 
-		<h1>Packages</h1>
+		<div class="docs-layout">
+			<div class="docs-content">
+				<h1>Packages</h1>
 
-		<p class="intro">
-			Filamentum comes with several pre-installed packages to help you build your application quickly.
-		</p>
+				<p class="intro">
+					Filamentum comes with several pre-installed packages to help you build your application quickly.
+				</p>
 
-		<section class="doc-section">
-			<h2>Pre-installed Packages</h2>
-			<p>These packages are included and configured out of the box:</p>
+				<section class="doc-section" id="pre-installed">
+					<h2>Pre-installed Packages</h2>
+					<p>These packages are included and configured out of the box:</p>
 
-			<div class="packages-list">
-				{#each installedPackages as pkg}
-					<a href={pkg.url} target="_blank" rel="noopener" class="package-item">
-						<div class="package-item__header">
-							<span class="package-item__name">{pkg.name}</span>
-							<span class="package-item__version">{pkg.version}</span>
-						</div>
-						<p class="package-item__desc">{pkg.description}</p>
-					</a>
-				{/each}
+					<div class="packages-list">
+						{#each installedPackages as pkg}
+							<a href={pkg.url} target="_blank" rel="noopener" class="package-item">
+								<div class="package-item__header">
+									<span class="package-item__name">{pkg.name}</span>
+									<span class="package-item__version">{pkg.version}</span>
+								</div>
+								<p class="package-item__desc">{pkg.description}</p>
+							</a>
+						{/each}
+					</div>
+				</section>
+
+				<section class="doc-section" id="recommended">
+					<h2>Recommended Additional Packages</h2>
+					<p>Consider adding these packages to further enhance your application:</p>
+
+					<div class="packages-list packages-list--recommended">
+						{#each recommendedPackages as pkg}
+							<a href={pkg.url} target="_blank" rel="noopener" class="package-item package-item--recommended">
+								<div class="package-item__header">
+									<span class="package-item__name">{pkg.name}</span>
+								</div>
+								<p class="package-item__desc">{pkg.description}</p>
+							</a>
+						{/each}
+					</div>
+
+					<p class="note">
+						Refer to each package's documentation for specific installation and configuration instructions.
+					</p>
+				</section>
+
+				<div class="doc-nav">
+					<a href="/docs/configuration" class="btn btn-secondary">← Configuration</a>
+					<a href="/docs" class="btn btn-primary">Documentation Home</a>
+				</div>
 			</div>
-		</section>
 
-		<section class="doc-section">
-			<h2>Recommended Additional Packages</h2>
-			<p>Consider adding these packages to further enhance your application:</p>
-
-			<div class="packages-list packages-list--recommended">
-				{#each recommendedPackages as pkg}
-					<a href={pkg.url} target="_blank" rel="noopener" class="package-item package-item--recommended">
-						<div class="package-item__header">
-							<span class="package-item__name">{pkg.name}</span>
-						</div>
-						<p class="package-item__desc">{pkg.description}</p>
-					</a>
-				{/each}
-			</div>
-
-			<p class="note">
-				Refer to each package's documentation for specific installation and configuration instructions.
-			</p>
-		</section>
-
-		<div class="doc-nav">
-			<a href="/docs/configuration" class="btn btn-secondary">← Configuration</a>
-			<a href="/docs" class="btn btn-primary">Documentation Home</a>
+			<!-- Table of Contents -->
+			<aside class="toc">
+				<div class="toc__container">
+					<h4 class="toc__title">On this page</h4>
+					<nav class="toc__nav">
+						{#each tocItems as item}
+							<a href="#{item.id}" class="toc__link">{item.title}</a>
+						{/each}
+					</nav>
+				</div>
+			</aside>
 		</div>
 	</div>
 </div>
@@ -267,6 +289,72 @@
 		margin-top: 3rem;
 		padding-top: 2rem;
 		border-top: 1px solid var(--color-border);
+	}
+
+	/* Two-column Layout */
+	.docs-layout {
+		display: grid;
+		grid-template-columns: 1fr 250px;
+		gap: 3rem;
+		align-items: start;
+	}
+
+	.docs-content {
+		min-width: 0;
+	}
+
+	/* Table of Contents */
+	.toc {
+		position: sticky;
+		top: 6rem;
+	}
+
+	.toc__container {
+		padding: 1rem;
+		background: var(--color-bg-secondary);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+	}
+
+	.toc__title {
+		font-size: 0.75rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--color-text-muted);
+		margin-bottom: 0.75rem;
+	}
+
+	.toc__nav {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.toc__link {
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
+		text-decoration: none;
+		padding: 0.25rem 0;
+		border-left: 2px solid transparent;
+		padding-left: 0.75rem;
+		transition: all var(--transition-fast);
+	}
+
+	.toc__link:hover {
+		color: var(--color-primary);
+		border-left-color: var(--color-primary);
+	}
+
+	/* Responsive */
+	@media (max-width: 900px) {
+		.docs-layout {
+			grid-template-columns: 1fr;
+		}
+
+		.toc {
+			display: none;
+		}
 	}
 
 	@media (max-width: 768px) {

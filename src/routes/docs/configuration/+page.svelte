@@ -15,6 +15,15 @@
 			console.error('Failed to copy:', err);
 		}
 	}
+
+	// Table of Contents items
+	const tocItems = [
+		{ id: 'config-file', title: 'Configuration File' },
+		{ id: 'panel-path', title: 'Panel Path Configuration' },
+		{ id: 'feature-toggles', title: 'Feature Toggles' },
+		{ id: 'laravel-sail', title: 'Laravel Sail' },
+		{ id: 'laravel-octane', title: 'Laravel Octane' }
+	];
 </script>
 
 <svelte:head>
@@ -29,21 +38,23 @@
 			<span>Configuration</span>
 		</nav>
 
-		<h1>Configuration</h1>
+		<div class="docs-layout">
+			<div class="docs-content">
+				<h1>Configuration</h1>
 
-		<p class="intro">
-			Filamentum provides several configuration options through environment variables in your <code>.env</code> file.
-		</p>
+				<p class="intro">
+					Filamentum provides several configuration options through environment variables in your <code>.env</code> file.
+				</p>
 
-		<section class="doc-section">
-			<h2>Configuration File</h2>
-			<p>
-				All Filamentum settings are defined in <code>config/filamentum.php</code>. These settings can be overridden using environment variables.
-			</p>
-		</section>
+				<section class="doc-section" id="config-file">
+					<h2>Configuration File</h2>
+					<p>
+						All Filamentum settings are defined in <code>config/filamentum.php</code>. These settings can be overridden using environment variables.
+					</p>
+				</section>
 
-		<section class="doc-section">
-			<h2>Panel Path Configuration</h2>
+				<section class="doc-section" id="panel-path">
+					<h2>Panel Path Configuration</h2>
 			<p>
 				You can change the URL path for the Filament admin panel:
 			</p>
@@ -67,10 +78,10 @@
 				The default path is <code>app</code>, making the admin panel accessible at <code>/app</code>.
 				You can change this to any path like <code>admin</code> or <code>dashboard</code>.
 			</p>
-		</section>
+				</section>
 
-		<section class="doc-section">
-			<h2>Feature Toggles</h2>
+				<section class="doc-section" id="feature-toggles">
+					<h2>Feature Toggles</h2>
 			<p>
 				Filamentum allows you to enable or disable various authentication features:
 			</p>
@@ -137,10 +148,10 @@
 					</tbody>
 				</table>
 			</div>
-		</section>
+				</section>
 
-		<section class="doc-section">
-			<h2>Laravel Sail</h2>
+				<section class="doc-section" id="laravel-sail">
+					<h2>Laravel Sail</h2>
 			<p>
 				Filamentum comes with Laravel Sail pre-installed for Docker-based development. To start:
 			</p>
@@ -163,10 +174,10 @@
 			<p>
 				Access your application at <a href="http://localhost" target="_blank" rel="noopener">http://localhost</a>.
 			</p>
-		</section>
+				</section>
 
-		<section class="doc-section">
-			<h2>Laravel Octane</h2>
+				<section class="doc-section" id="laravel-octane">
+					<h2>Laravel Octane</h2>
 			<p>
 				For high-performance serving, install and start Octane:
 			</p>
@@ -188,11 +199,25 @@
 <span class="comment"># Start Octane server</span>php artisan octane:start</code>
 				</div>
 			</div>
-		</section>
+				</section>
 
-		<div class="doc-nav">
-			<a href="/docs/installation" class="btn btn-secondary">← Installation</a>
-			<a href="/docs/packages" class="btn btn-primary">Packages →</a>
+				<div class="doc-nav">
+					<a href="/docs/installation" class="btn btn-secondary">← Installation</a>
+					<a href="/docs/packages" class="btn btn-primary">Packages →</a>
+				</div>
+			</div>
+
+			<!-- Table of Contents -->
+			<aside class="toc">
+				<div class="toc__container">
+					<h4 class="toc__title">On this page</h4>
+					<nav class="toc__nav">
+						{#each tocItems as item}
+							<a href="#{item.id}" class="toc__link">{item.title}</a>
+						{/each}
+					</nav>
+				</div>
+			</aside>
 		</div>
 	</div>
 </div>
@@ -300,5 +325,71 @@
 		margin-top: 3rem;
 		padding-top: 2rem;
 		border-top: 1px solid var(--color-border);
+	}
+
+	/* Two-column Layout */
+	.docs-layout {
+		display: grid;
+		grid-template-columns: 1fr 250px;
+		gap: 3rem;
+		align-items: start;
+	}
+
+	.docs-content {
+		min-width: 0;
+	}
+
+	/* Table of Contents */
+	.toc {
+		position: sticky;
+		top: 6rem;
+	}
+
+	.toc__container {
+		padding: 1rem;
+		background: var(--color-bg-secondary);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+	}
+
+	.toc__title {
+		font-size: 0.75rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--color-text-muted);
+		margin-bottom: 0.75rem;
+	}
+
+	.toc__nav {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.toc__link {
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
+		text-decoration: none;
+		padding: 0.25rem 0;
+		border-left: 2px solid transparent;
+		padding-left: 0.75rem;
+		transition: all var(--transition-fast);
+	}
+
+	.toc__link:hover {
+		color: var(--color-primary);
+		border-left-color: var(--color-primary);
+	}
+
+	/* Responsive */
+	@media (max-width: 900px) {
+		.docs-layout {
+			grid-template-columns: 1fr;
+		}
+
+		.toc {
+			display: none;
+		}
 	}
 </style>

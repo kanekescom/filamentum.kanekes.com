@@ -15,6 +15,14 @@
 			console.error('Failed to copy:', err);
 		}
 	}
+
+	// Table of Contents items
+	const tocItems = [
+		{ id: 'laravel-installer', title: 'Via Laravel Installer' },
+		{ id: 'composer-create-project', title: 'Via Composer Create-Project' },
+		{ id: 'clone-github', title: 'Clone from GitHub' },
+		{ id: 'creating-users', title: 'Creating Users' }
+	];
 </script>
 
 <svelte:head>
@@ -29,14 +37,16 @@
 			<span>Installation</span>
 		</nav>
 
-		<h1>Installation</h1>
+		<div class="docs-layout">
+			<div class="docs-content">
+				<h1>Installation</h1>
 
-		<p class="intro">
-			Filamentum can be installed in several ways. Choose the method that works best for your workflow.
-		</p>
+				<p class="intro">
+					Filamentum can be installed in several ways. Choose the method that works best for your workflow.
+				</p>
 
-		<section class="doc-section">
-			<h2>1. Via Laravel Installer (Recommended)</h2>
+				<section class="doc-section" id="laravel-installer">
+					<h2>1. Via Laravel Installer (Recommended)</h2>
 			<p>
 				The easiest way to get started with Filamentum is using the Laravel installer with the <code>--using</code> flag:
 			</p>
@@ -60,10 +70,10 @@
 				<strong>Note:</strong> Make sure you have the latest version of Laravel Installer. For more information, see the
 				<a href="https://laravel.com/docs/installation#the-laravel-installer" target="_blank" rel="noopener">official Laravel Installer documentation</a>.
 			</p>
-		</section>
+				</section>
 
-		<section class="doc-section">
-			<h2>2. Via Composer Create-Project</h2>
+				<section class="doc-section" id="composer-create-project">
+					<h2>2. Via Composer Create-Project</h2>
 			<p>
 				Alternatively, you can use Composer's <code>create-project</code> command:
 			</p>
@@ -83,10 +93,10 @@
 					<code>composer create-project kanekescom/filamentum my-app</code>
 				</div>
 			</div>
-		</section>
+				</section>
 
-		<section class="doc-section">
-			<h2>3. Clone from GitHub</h2>
+				<section class="doc-section" id="clone-github">
+					<h2>3. Clone from GitHub</h2>
 			<p>
 				For more control, you can clone the repository directly:
 			</p>
@@ -115,10 +125,10 @@ php artisan key:generate
 <span class="comment"># Run migrations</span>php artisan migrate</code>
 				</div>
 			</div>
-		</section>
+				</section>
 
-		<section class="doc-section">
-			<h2>Creating Users</h2>
+				<section class="doc-section" id="creating-users">
+					<h2>Creating Users</h2>
 			<p>
 				To access the Filament admin panel, you'll need to create user accounts.
 			</p>
@@ -160,11 +170,25 @@ php artisan key:generate
 					<code>php artisan make:filament-user</code>
 				</div>
 			</div>
-		</section>
+				</section>
 
-		<div class="doc-nav">
-			<a href="/docs" class="btn btn-secondary">← Back to Documentation</a>
-			<a href="/docs/configuration" class="btn btn-primary">Configuration →</a>
+				<div class="doc-nav">
+					<a href="/docs" class="btn btn-secondary">← Back to Documentation</a>
+					<a href="/docs/configuration" class="btn btn-primary">Configuration →</a>
+				</div>
+			</div>
+
+			<!-- Table of Contents -->
+			<aside class="toc">
+				<div class="toc__container">
+					<h4 class="toc__title">On this page</h4>
+					<nav class="toc__nav">
+						{#each tocItems as item}
+							<a href="#{item.id}" class="toc__link">{item.title}</a>
+						{/each}
+					</nav>
+				</div>
+			</aside>
 		</div>
 	</div>
 </div>
@@ -245,5 +269,71 @@ php artisan key:generate
 		margin-top: 3rem;
 		padding-top: 2rem;
 		border-top: 1px solid var(--color-border);
+	}
+
+	/* Two-column Layout */
+	.docs-layout {
+		display: grid;
+		grid-template-columns: 1fr 250px;
+		gap: 3rem;
+		align-items: start;
+	}
+
+	.docs-content {
+		min-width: 0;
+	}
+
+	/* Table of Contents */
+	.toc {
+		position: sticky;
+		top: 6rem;
+	}
+
+	.toc__container {
+		padding: 1rem;
+		background: var(--color-bg-secondary);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+	}
+
+	.toc__title {
+		font-size: 0.75rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--color-text-muted);
+		margin-bottom: 0.75rem;
+	}
+
+	.toc__nav {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.toc__link {
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
+		text-decoration: none;
+		padding: 0.25rem 0;
+		border-left: 2px solid transparent;
+		padding-left: 0.75rem;
+		transition: all var(--transition-fast);
+	}
+
+	.toc__link:hover {
+		color: var(--color-primary);
+		border-left-color: var(--color-primary);
+	}
+
+	/* Responsive */
+	@media (max-width: 900px) {
+		.docs-layout {
+			grid-template-columns: 1fr;
+		}
+
+		.toc {
+			display: none;
+		}
 	}
 </style>
