@@ -152,25 +152,6 @@
 	</div>
 </section>
 
-<!-- Packages Section -->
-<section class="packages" id="packages">
-	<div class="container">
-		<h2 class="section-title text-center">Pre-installed Packages</h2>
-		<p class="section-subtitle text-center">Ready to use, fully configurable for any developer</p>
-		<div class="packages__grid">
-			{#each packages as pkg}
-				<a href={pkg.url} target="_blank" rel="noopener" class="package-card card">
-					<div class="package-card__header">
-						<span class="package-card__name">{pkg.name}</span>
-						<span class="package-card__version">{pkg.version}</span>
-					</div>
-					<p class="package-card__desc">{pkg.description}</p>
-				</a>
-			{/each}
-		</div>
-	</div>
-</section>
-
 <!-- Donation Section -->
 <section class="donation" id="donate">
 	<div class="container">
