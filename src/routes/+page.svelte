@@ -438,24 +438,22 @@
 	.btn-donation--coffee {
 		background: linear-gradient(135deg, #FFDD00, #FBB034);
 		color: #000;
-		box-shadow: 0 4px 14px rgba(251, 176, 52, 0.3);
 	}
 
 	.btn-donation--coffee:hover {
 		transform: translateY(-2px);
-		box-shadow: 0 6px 20px rgba(251, 176, 52, 0.4);
+		opacity: 0.9;
 		color: #000;
 	}
 
 	.btn-donation--saweria {
 		background: linear-gradient(135deg, #FF6B35, #F7931E);
 		color: #fff;
-		box-shadow: 0 4px 14px rgba(247, 147, 30, 0.3);
 	}
 
 	.btn-donation--saweria:hover {
 		transform: translateY(-2px);
-		box-shadow: 0 6px 20px rgba(247, 147, 30, 0.4);
+		opacity: 0.9;
 		color: #fff;
 	}
 

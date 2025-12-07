@@ -142,12 +142,11 @@ p {
 .btn-primary {
     background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
     color: white;
-    box-shadow: var(--shadow-primary);
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    opacity: 0.9;
     color: white;
 }
 
@@ -160,6 +159,7 @@ p {
 .btn-secondary:hover {
     color: var(--color-primary);
     border-color: var(--color-primary);
+    background: rgba(99, 102, 241, 0.05);
 }
 
 /* Cards */
