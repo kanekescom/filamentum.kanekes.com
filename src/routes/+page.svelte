@@ -75,6 +75,10 @@
 
 <!-- Hero Section -->
 <section class="hero">
+	<div class="section-decor">
+		<div class="gradient-orb gradient-orb--hero-1"></div>
+		<div class="gradient-orb gradient-orb--hero-2"></div>
+	</div>
 	<div class="container">
 		<div class="hero__content animate-fade-in-up">
 			<div class="hero__icon animate-float">
@@ -108,6 +112,9 @@
 
 <!-- Features Section -->
 <section class="features" id="features">
+	<div class="section-decor">
+		<div class="gradient-orb gradient-orb--features"></div>
+	</div>
 	<div class="container">
 		<h2 class="section-title text-center">Everything You Need</h2>
 		<p class="section-subtitle text-center">Pre-configured with the best tools for building modern Laravel applications</p>
@@ -280,13 +287,33 @@
 		align-items: center;
 		justify-content: center;
 		padding: 6rem 0 4rem;
-		background: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.1) 0%, transparent 60%);
+		background: var(--color-bg);
+		position: relative;
+		overflow: hidden;
+	}
+
+	.gradient-orb--hero-1 {
+		width: 500px;
+		height: 500px;
+		background: linear-gradient(135deg, var(--color-primary), var(--color-accent-purple));
+		top: -200px;
+		right: -100px;
+	}
+
+	.gradient-orb--hero-2 {
+		width: 300px;
+		height: 300px;
+		background: linear-gradient(135deg, var(--color-accent-pink), var(--color-primary));
+		bottom: -100px;
+		left: -50px;
 	}
 
 	.hero__content {
 		text-align: center;
 		max-width: 700px;
 		margin: 0 auto;
+		position: relative;
+		z-index: 1;
 	}
 
 	.hero__icon {
@@ -298,7 +325,6 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		box-shadow: 0 12px 40px rgba(99, 102, 241, 0.3);
 	}
 
 	.hero__icon svg {
@@ -347,6 +373,16 @@
 	/* Features */
 	.features {
 		background: var(--color-bg-secondary);
+		position: relative;
+		overflow: hidden;
+	}
+
+	.gradient-orb--features {
+		width: 400px;
+		height: 400px;
+		background: linear-gradient(135deg, var(--color-accent-purple), var(--color-primary));
+		bottom: -150px;
+		left: -100px;
 	}
 
 	.features__grid {
@@ -390,8 +426,9 @@
 
 	/* Why Filamentum */
 	.why {
-		background: var(--color-bg-secondary);
+		background: var(--color-bg);
 		position: relative;
+		overflow: hidden;
 	}
 
 	.gradient-orb--why {
@@ -637,6 +674,8 @@
 	/* Installation Section */
 	.installation {
 		position: relative;
+		background: var(--color-bg-secondary);
+		overflow: hidden;
 	}
 
 	.install-steps {
@@ -694,9 +733,10 @@
 
 	/* Donation */
 	.donation {
-		background: var(--color-bg-secondary);
+		background: var(--color-bg);
 		text-align: center;
 		position: relative;
+		overflow: hidden;
 	}
 
 	.donation__icon {
@@ -764,9 +804,10 @@
 
 	/* CTA */
 	.cta {
-		background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+		background: var(--color-bg-secondary);
 		text-align: center;
 		position: relative;
+		overflow: hidden;
 	}
 
 	.cta__icon {
