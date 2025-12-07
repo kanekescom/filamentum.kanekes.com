@@ -192,6 +192,7 @@ p {
     border-radius: var(--radius-lg);
     overflow: hidden;
     position: relative;
+    margin-bottom: 1rem;
 }
 
 .code-block__header {
