@@ -313,7 +313,7 @@ p {
 
 /* Section Spacing */
 section {
-    padding: var(--space-3xl) 0;
+    padding: 8rem 0;
     scroll-margin-top: 5rem; /* Account for fixed navbar height */
 }
 
